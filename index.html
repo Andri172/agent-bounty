@@ -92,7 +92,7 @@
   interact only with amounts you can afford to lock. This is a hackathon product — audit the source before use.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 // ===== config (filled in at deployment) =====
 const CONTRACT = "0x07B02aAe3e6De104ffefDE4dC4E2670287C748a1"; // deployed 2026-11-19, tx 0x340cd8c14e0653b573ce4258966528e5320938ccf3e13987fb45d0fe51bbc18f
@@ -156,7 +156,7 @@ async function load() {
     const page = 50;
     for (let off = 0; off < Number(count); off += page) {
       const rows = await readBoard.getBounties(off, Math.min(page, Number(count) - off));
-      rows.forEach((b, i) => all.push({ id: off + i, ...b }));
+      rows.forEach((b, i) => all.push({ id: off + i, poster: b.poster, worker: b.worker, amount: b.amount, workDeadline: b.workDeadline, submittedAt: b.submittedAt, status: b.status, title: b.title, detailURI: b.detailURI, proofURI: b.proofURI }));
     }
     cache = all.reverse();
     $("stOpen").textContent = all.filter(b => Number(b.status) === 0).length.toString();
